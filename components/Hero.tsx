@@ -1,8 +1,6 @@
 import React from "react";
 import Image from "next/image";
 import { useTheme } from "@/context/themeContext";
-import { useState } from "react";
-import NavBar from "./NavBar";
 
 const HeroSection: React.FC = () => {
   const { theme, isLoading } = useTheme();

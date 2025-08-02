@@ -1,6 +1,7 @@
 'use client'
 import React, { useState, useEffect } from "react";
 import { useTheme } from "@/context/themeContext";
+import { ThemeType } from "@/app/types/theme";
 
 const NavBar: React.FC = () => {
   const { theme, setTheme, isLoading } = useTheme();
@@ -192,7 +193,7 @@ const NavBar: React.FC = () => {
             <button
               key={option.value}
               onClick={() => {
-                setTheme(option.value as any);
+                setTheme(option.value as ThemeType);
                 setIsThemeDropdownOpen(false);
               }}
               className={`

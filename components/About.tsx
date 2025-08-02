@@ -266,7 +266,7 @@ const AboutPage: React.FC = () => {
                   theme === "dark" ? "mx-auto" : ""
                 }`}
               >
-                We're passionate innovators dedicated to transforming the way
+                We are passionate innovators dedicated to transforming the way
                 people shop and connect with brands. Our journey began with a
                 simple mission: make quality products accessible to everyone.
               </p>
@@ -388,7 +388,7 @@ const AboutPage: React.FC = () => {
                         access to quality products without breaking the bank.
                       </p>
                       <p className="text-lg leading-relaxed">
-                        Today, we've grown into a global platform serving
+                        Today, we have grown into a global platform serving
                         millions of customers worldwide, but our core values
                         remain unchanged: innovation, quality, and customer
                         satisfaction.

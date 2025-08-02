@@ -288,7 +288,7 @@ const ContactPage: React.FC = () => {
               className={`text-lg sm:text-xl ${config.textSecondary} leading-relaxed mb-8 max-w-3xl mx-auto`}
             >
               Have questions about our products? Need support? Want to
-              collaborate? We'd love to hear from you. Reach out and let's start
+              collaborate? We would love to hear from you. Reach out and lets start
               a conversation.
             </p>
           </div>
@@ -420,7 +420,7 @@ const ContactPage: React.FC = () => {
 
                   {submitStatus === "success" && (
                     <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg">
-                      Message sent successfully! We'll get back to you soon.
+                      Message sent successfully! We will get back to you soon.
                     </div>
                   )}
 
@@ -482,7 +482,7 @@ const ContactPage: React.FC = () => {
             <h2
               className={`text-3xl md:text-4xl font-bold ${config.textPrimary} mb-4`}
             >
-              While You're Here
+              While You are Here
             </h2>
             <p className={`text-lg ${config.textSecondary} max-w-2xl mx-auto`}>
               Check out these recommended products that our customers love
