@@ -41,8 +41,8 @@ A comprehensive theme switching application that dynamically changes colors, fon
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/theme-switcher-app.git
-cd theme-switcher-app
+git clone https://github.com/obighowisdom/Aramenkhose-Wisdom-Frontend-Developer.git
+cd multi-theme-switcher-app
 ```
 
 2. Install dependencies:
@@ -69,94 +69,77 @@ The app uses a robust theme management system built with React Context and local
 
 ```
 src/
-├── contexts/
-│   └── ThemeContext.js          # Global theme state management
-├── themes/
-│   ├── professional.js         # Professional theme configuration
-│   ├── creative.js             # Creative theme configuration
-│   ├── elegant.js              # Elegant theme configuration
-│   └── minimal.js              # Minimal theme configuration
-├── components/
-│   ├── ThemeSwitcher.js        # Theme selection component
-│   ├── Layout/                 # Dynamic layout components
-│   └── UI/                     # Themed UI components
-└── hooks/
-    └── useTheme.js             # Custom theme hook
+├── context/
+│   └── themeContext.tsx          # Global theme state management
+
 ```
 
 ### Key Technologies
 
-- **Next.js 14+**: React framework with App Router
+- **Next.js 14**: React framework with App Router
 - **Tailwind CSS**: Utility-first CSS framework with dynamic theme support
 - **React Context**: Global state management for theme persistence
 - **Local Storage**: Client-side theme preference storage
 - **CSS Variables**: Dynamic color and font switching
-- **Framer Motion**: Smooth theme transition animations
+
 
 ## 🎛️ Usage
 
 ### Basic Theme Switching
 
 ```jsx
-import { useTheme } from '@/hooks/useTheme'
+import { useTheme } from '@/context/useTheme'
 
 function MyComponent() {
-  const { currentTheme, switchTheme, availableThemes } = useTheme()
+const { theme, setTheme, isLoading } = useTheme();
   
   return (
     <div>
-      <h2>Current Theme: {currentTheme.name}</h2>
-      {availableThemes.map(theme => (
-        <button 
-          key={theme.id}
-          onClick={() => switchTheme(theme.id)}
-        >
-          {theme.name}
-        </button>
-      ))}
+            {themeOptions.map((option, index) => (
+            <button
+              key={option.value}
+              onClick={() => {
+                setTheme(option.value as any);
+                setIsThemeDropdownOpen(false);
+              }}
+              className={`
+                w-full flex items-center space-x-3 px-4 py-3 text-left
+                ${config.textPrimary} ${config.hoverBg}
+                transition-all duration-200 hover:scale-105
+                ${
+                  theme === option.value ? "bg-blue-50 dark:bg-blue-900/20" : ""
+                }
+              `}
+              style={{
+                animationDelay: `${index * 50}ms`,
+                animation: isThemeDropdownOpen
+                  ? "slideInFromTop 0.3s ease-out forwards"
+                  : "",
+              }}
+            >
+              {option.icon}
+              <span className="text-sm font-medium">{option.label}</span>
+              {theme === option.value && (
+                <svg
+                  className="w-4 h-4 ml-auto text-blue-500"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+              )}
+            </button>
+          ))}
     </div>
   )
 }
 ```
 
 ### Creating Custom Themes
-
-Add new themes by creating a configuration file:
-
-```javascript
-// themes/custom.js
-export const customTheme = {
-  id: 'custom',
-  name: 'Custom',
-  colors: {
-    primary: '#ff6b6b',
-    secondary: '#4ecdc4',
-    background: '#f8f9fa',
-    text: '#343a40'
-  },
-  fonts: {
-    primary: 'Roboto',
-    secondary: 'Open Sans'
-  },
-  layout: {
-    type: 'grid',
-    sidebar: 'left',
-    navigation: 'top'
-  }
-}
-```
-
-## 🔧 Configuration
-
-### Environment Variables
-
-Create a `.env.local` file in the root directory:
-
-```env
-NEXT_PUBLIC_DEFAULT_THEME=professional
-NEXT_PUBLIC_ENABLE_THEME_PERSISTENCE=true
-NEXT_PUBLIC_TRANSITION_DURATION=300
-```
 
 ### Theme Configuration Options
 
@@ -212,22 +195,12 @@ Test coverage includes:
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
 ## 🙏 Acknowledgments
 
 - Design inspiration from modern design systems
 - Community feedback and contributions
 - Open source libraries and tools used
 
-## 📞 Support
 
-If you encounter any issues or have questions:
 
-- Open an issue on GitHub
-- Check the [documentation](docs/)
-- Join our [Discord community](https://discord.gg/themeswitcher)
-
----
-
-**Built with ❤️ by [Your Name]**
+**Built with ❤️ by Aramenkhose Wisdom, For the Post of Frontend Developer (React JS)**
